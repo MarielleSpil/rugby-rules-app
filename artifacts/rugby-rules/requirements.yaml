@@ -1,0 +1,8 @@
+packages:
+  "framer-motion": "For fluid layout animations and list transitions"
+  "use-debounce": "For debouncing the search input to avoid spamming the API"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility function to efficiently merge Tailwind CSS classes"
+images: []
+notes:
+  - API hooks are imported from @workspace/api-client-react

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Rugby Rules"
+version = "1.0.0"
+id = "artifacts/rugby-rules"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23624
+
+[services.development]
+run = "pnpm --filter @workspace/rugby-rules run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/rugby-rules", "run", "build" ]
+publicDir = "artifacts/rugby-rules/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23624"
+BASE_PATH = "/"
